@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #000;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ===== INTRO SCREEN ===== */
+  #intro {
+    min-height: 100vh;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #intro::before {
+    content: '';
+    position: absolute;
+    top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(52,199,89,0.15) 0%, rgba(0,113,227,0.08) 40%, transparent 70%);
+    pointer-events: none;
+    animation: breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%,100% { transform: translateX(-50%) scale(1); opacity: 0.6; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+  }
+
+  .chip {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 32px;
+    backdrop-filter: blur(10px);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .title-block {
+    text-align: center;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s ease 0.15s both;
+  }
+
+  .subtitle-label {
+    font-size: clamp(11px, 2vw, 13px);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(52,199,89,0.9);
+    margin-bottom: 10px;
+  }
+
+  .main-title {
+    font-size: clamp(28px, 6vw, 52px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .highlight { color: #34C759; -webkit-text-fill-color: #34C759; }
+
+  .bin-visual {
+    position: relative;
+    margin: 32px auto;
+    width: 180px;
+    height: 200px;
+    animation: fadeUp 0.8s ease 0.3s both, float 4s ease-in-out 1s infinite;
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .bin-body {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 140px; height: 160px;
+    background: linear-gradient(160deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    border-radius: 8px 8px 20px 20px;
+    border: 1px solid rgba(255,255,255,0.12);
+    overflow: hidden;
+  }
+
+  .bin-stripe { height: 40px; display: flex; align-items: center; justify-content: center; gap: 4px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .bin-stripe:nth-child(1) { background: rgba(52,199,89,0.12); }
+  .bin-stripe:nth-child(2) { background: rgba(0,113,227,0.12); }
+  .bin-stripe:nth-child(3) { background: rgba(255,159,10,0.12); }
+  .bin-stripe:nth-child(4) { background: rgba(255,55,95,0.12); }
+
+  .stripe-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .s1 .stripe-dot { background: #34C759; }
+  .s2 .stripe-dot { background: #0071E3; }
+  .s3 .stripe-dot { background: #FF9F0A; }
+  .s4 .stripe-dot { background: #FF375F; }
+
+  .bin-lid {
+    position: absolute;
+    top: 18px; left: 50%;
+    transform: translateX(-50%);
+    width: 154px; height: 22px;
+    background: linear-gradient(to bottom, #2a2a3e, #1a1a2e);
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .bin-handle {
+    position: absolute;
+    top: 4px; left: 50%;
+    transform: translateX(-50%);
+    width: 50px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    background: transparent;
+  }
+
+  .bin-scan {
+    position: absolute;
+    top: 8px; right: -30px;
+    background: rgba(52,199,89,0.15);
+    border: 1px solid rgba(52,199,89,0.4);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 10px;
+    color: #34C759;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  .team-section {
+    animation: fadeUp 0.8s ease 0.45s both;
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 32px;
+  }
+
+  .team-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+  }
+
+  .team-member {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 10px 14px;
+    transition: all 0.2s;
+  }
+
+  .team-member:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(52,199,89,0.3);
+    transform: translateY(-1px);
+  }
+
+  .avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #34C759, #0071E3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+
+  .member-info { overflow: hidden; }
+  .member-name { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .member-num { font-size: 10px; color: rgba(255,255,255,0.35); }
+
+  .start-btn {
+    animation: fadeUp 0.8s ease 0.6s both;
+    background: #34C759;
+    color: #000;
+    border: none;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: -0.01em;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+
+  .start-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.2), transparent);
+    pointer-events: none;
+  }
+
+  .start-btn:hover { transform: scale(1.03); box-shadow: 0 0 40px rgba(52,199,89,0.4); }
+  .start-btn:active { transform: scale(0.98); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== GAME SCREEN ===== */
+  #game {
+    display: none;
+    min-height: 100vh;
+    background: #000;
+    padding: 0;
+    flex-direction: column;
+  }
+
+  .game-header {
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .game-logo { font-size: 14px; font-weight: 700; color: #34C759; letter-spacing: -0.02em; }
+
+  .hud { display: flex; gap: 20px; align-items: center; }
+
+  .hud-item {
+    text-align: center;
+  }
+
+  .hud-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .hud-lbl {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .timer-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  .timer-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #34C759, #0071E3);
+    width: 100%;
+    transition: width 0.1s linear, background 0.5s;
+  }
+
+  .game-arena {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 16px;
+    gap: 20px;
+    position: relative;
+  }
+
+  .trash-drop-zone {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.03);
+    border: 2px dashed rgba(255,255,255,0.12);
+    border-radius: 20px;
+    padding: 24px;
+    text-align: center;
+    position: relative;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s;
+  }
+
+  .trash-drop-zone.scanning {
+    border-color: rgba(52,199,89,0.5);
+    background: rgba(52,199,89,0.05);
+    animation: scanPulse 1s ease infinite;
+  }
+
+  @keyframes scanPulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); }
+    50% { box-shadow: 0 0 0 15px rgba(52,199,89,0.08); }
+  }
+
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #34C759, transparent);
+    top: 0;
+    animation: scanDown 1.5s ease-in-out infinite;
+    display: none;
+  }
+
+  .scan-line.active { display: block; }
+
+  @keyframes scanDown {
+    0% { top: 0; opacity: 1; }
+    80% { top: 100%; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .trash-icon-big {
+    font-size: 64px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.5));
+    animation: trashBounce 0.5s ease;
+  }
+
+  @keyframes trashBounce {
+    0% { transform: scale(0) rotate(-10deg); }
+    60% { transform: scale(1.15) rotate(3deg); }
+    100% { transform: scale(1) rotate(0); }
+  }
+
+  .trash-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .scan-status {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+  }
+
+  .scan-result {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 16px;
+    width: 100%;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .scan-result.show { display: flex; }
+  .result-bin-color { font-size: 28px; font-weight: 700; margin: 0; }
+  .result-bin-name { font-size: 14px; opacity: 0.8; }
+
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 500px;
+    justify-content: center;
+  }
+
+  .cat-btn {
+    flex: 1;
+    padding: 14px 8px;
+    border-radius: 16px;
+    border: 1.5px solid;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.2s;
+    background: rgba(255,255,255,0.03);
+    max-width: 100px;
+  }
+
+  .cat-btn:hover { transform: translateY(-3px); }
+  .cat-btn:active { transform: scale(0.95); }
+  .cat-btn .btn-emoji { font-size: 22px; }
+
+  .btn-organico { border-color: rgba(52,199,89,0.5); color: #34C759; }
+  .btn-organico:hover { background: rgba(52,199,89,0.12); border-color: #34C759; }
+
+  .btn-papel { border-color: rgba(0,113,227,0.5); color: #0071E3; }
+  .btn-papel:hover { background: rgba(0,113,227,0.12); border-color: #0071E3; }
+
+  .btn-plastico { border-color: rgba(255,159,10,0.5); color: #FF9F0A; }
+  .btn-plastico:hover { background: rgba(255,159,10,0.12); border-color: #FF9F0A; }
+
+  .btn-metal { border-color: rgba(255,55,95,0.5); color: #FF375F; }
+  .btn-metal:hover { background: rgba(255,55,95,0.12); border-color: #FF375F; }
+
+  .btn-vidro { border-color: rgba(100,210,255,0.5); color: #64D2FF; }
+  .btn-vidro:hover { background: rgba(100,210,255,0.12); border-color: #64D2FF; }
+
+  .btn-rejeito { border-color: rgba(255,255,255,0.2); color: rgba(255,255,255,0.5); }
+  .btn-rejeito:hover { background: rgba(255,255,255,0.06); }
+
+  .feedback-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .feedback-overlay.show { opacity: 1; }
+
+  .feedback-box {
+    background: rgba(0,0,0,0.9);
+    border-radius: 24px;
+    padding: 32px 48px;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.12);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .feedback-overlay.show .feedback-box { transform: scale(1); }
+
+  .feedback-emoji { font-size: 56px; margin-bottom: 8px; }
+  .feedback-title { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .feedback-sub { font-size: 15px; color: rgba(255,255,255,0.55); }
+
+  .bins-status {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .bin-card {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .bin-card.pulse-green { animation: cardPulseGreen 0.6s ease; }
+  .bin-card.pulse-red { animation: cardPulseRed 0.6s ease; }
+
+  @keyframes cardPulseGreen {
+    0%,100% { transform: scale(1); box-shadow: none; }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(52,199,89,0.4); }
+  }
+
+  @keyframes cardPulseRed {
+    0%,100% { transform: scale(1); box-shadow: none; }
+    50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(255,55,95,0.4); }
+  }
+
+  .bin-icon { font-size: 20px; margin-bottom: 4px; }
+  .bin-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+  .bin-count { font-size: 18px; font-weight: 700; }
+  .bin-fill { height: 3px; border-radius: 2px; margin-top: 4px; transition: all 0.5s; }
+
+  /* ===== RESULT SCREEN ===== */
+  #result {
+    display: none;
+    min-height: 100vh;
+    background: #000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .result-trophy { font-size: 80px; margin-bottom: 16px; animation: trophyBounce 0.8s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+  @keyframes trophyBounce {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .result-title { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; background: linear-gradient(135deg, #fff, rgba(255,255,255,0.6)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; }
+  .result-score { font-size: 72px; font-weight: 700; color: #34C759; line-height: 1; margin-bottom: 4px; }
+  .result-score-lbl { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 28px; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 32px;
+  }
+
+  .res-stat {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 16px 8px;
+  }
+
+  .res-stat-val { font-size: 24px; font-weight: 700; }
+  .res-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+  .restart-btn {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 16px 40px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .restart-btn:hover { background: rgba(255,255,255,0.13); transform: scale(1.02); }
+</style>
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div class="chip">♻ Itinerário de Matemática e Suas Tecnologias</div>
+
+  <div class="title-block">
+    <div class="subtitle-label">Projeto de Empreendedorismo</div>
+    <div class="main-title">Lixeira<br><span class="highlight">Inteligente</span></div>
+  </div>
+
+  <div class="bin-visual">
+    <div class="bin-body">
+      <div class="bin-stripe s1"><div class="stripe-dot"></div><div class="stripe-dot"></div><div class="stripe-dot"></div></div>
+      <div class="bin-stripe s2"><div class="stripe-dot"></div><div class="stripe-dot"></div><div class="stripe-dot"></div></div>
+      <div class="bin-stripe s3"><div class="stripe-dot"></div><div class="stripe-dot"></div><div class="stripe-dot"></div></div>
+      <div class="bin-stripe s4"><div class="stripe-dot"></div><div class="stripe-dot"></div><div class="stripe-dot"></div></div>
+    </div>
+    <div class="bin-lid"></div>
+    <div class="bin-handle"></div>
+    <div class="bin-scan">● AI SCAN</div>
+  </div>
+
+  <div class="team-section">
+    <div class="team-label">Equipe</div>
+    <div class="team-grid" id="teamGrid"></div>
+  </div>
+
+  <button class="start-btn" onclick="startGame()">Jogar Agora →</button>
+</div>
+
+<!-- ===== GAME ===== -->
+<div id="game" style="display:none; flex-direction:column; min-height:100vh;">
+  <div class="game-header">
+    <div class="game-logo">♻ Lixeira IA</div>
+    <div class="hud">
+      <div class="hud-item">
+        <div class="hud-val" id="scoreVal">0</div>
+        <div class="hud-lbl">Pontos</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-val" id="livesVal">❤️❤️❤️</div>
+        <div class="hud-lbl">Vidas</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-val" id="levelVal">1</div>
+        <div class="hud-lbl">Nível</div>
+      </div>
+    </div>
+  </div>
+  <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+
+  <div class="game-arena">
+    <div class="trash-drop-zone" id="dropZone">
+      <div class="scan-line" id="scanLine"></div>
+      <div style="text-align:center;" id="trashDisplay">
+        <div class="trash-icon-big" id="trashIcon">♻</div>
+        <div class="trash-name" id="trashName">Carregando...</div>
+        <div class="scan-status" id="scanStatus">IA identificando o resíduo…</div>
+      </div>
+      <div class="scan-result" id="scanResult">
+        <div class="result-bin-color" id="resultBinColor"></div>
+        <div class="result-bin-name" id="resultBinName"></div>
+      </div>
+    </div>
+
+    <div style="width:100%;max-width:500px;">
+      <div style="font-size:12px;color:rgba(255,255,255,0.4);text-align:center;margin-bottom:12px;letter-spacing:0.05em;text-transform:uppercase;">Selecione o compartimento correto</div>
+      <div class="btn-row">
+        <button class="cat-btn btn-organico" onclick="classify('organico')"><span class="btn-emoji">🥦</span>Orgânico</button>
+        <button class="cat-btn btn-papel" onclick="classify('papel')"><span class="btn-emoji">📦</span>Papel</button>
+        <button class="cat-btn btn-plastico" onclick="classify('plastico')"><span class="btn-emoji">🧴</span>Plástico</button>
+        <button class="cat-btn btn-metal" onclick="classify('metal')"><span class="btn-emoji">🥫</span>Metal</button>
+        <button class="cat-btn btn-vidro" onclick="classify('vidro')"><span class="btn-emoji">🍾</span>Vidro</button>
+        <button class="cat-btn btn-rejeito" onclick="classify('rejeito')"><span class="btn-emoji">🚫</span>Rejeito</button>
+      </div>
+    </div>
+
+    <div class="bins-status" id="binsStatus"></div>
+  </div>
+</div>
+
+<!-- Feedback overlay -->
+<div class="feedback-overlay" id="feedbackOverlay">
+  <div class="feedback-box">
+    <div class="feedback-emoji" id="feedbackEmoji"></div>
+    <div class="feedback-title" id="feedbackTitle"></div>
+    <div class="feedback-sub" id="feedbackSub"></div>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div id="result" style="display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px;text-align:center;background:#000;">
+  <div class="result-trophy" id="resTrophy">🏆</div>
+  <div class="result-title" id="resTitle">Fim de Jogo!</div>
+  <div class="result-score" id="resScore">0</div>
+  <div class="result-score-lbl">pontos</div>
+  <div class="result-stats" id="resStats"></div>
+  <div style="font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:28px;max-width:340px;" id="resMsg"></div>
+  <button class="restart-btn" onclick="restart()">Jogar Novamente</button>
+  <button class="restart-btn" style="margin-top:10px;background:transparent;border-color:rgba(255,255,255,0.1);" onclick="goIntro()">Voltar ao Início</button>
+</div>
+
+<script>
+const TEAM = [
+  {name:"Breno Horta", n:"01"},
+  {name:"Pedro H. Paladino", n:"02"},
+  {name:"Ana Maria", n:"03"},
+  {name:"João Henrique", n:"04"},
+  {name:"Giovanna Veras", n:"05"},
+  {name:"Luma Gabriela", n:"06"},
+  {name:"Roque Salla", n:"07"},
+  {name:"Francisco Guilherme", n:"08"},
+  {name:"Luciana Queiroz", n:"09"},
+  {name:"Julia Graziela", n:"10"},
+  {name:"Giovana Marilac", n:"11"}
+];
+
+const TRASH_ITEMS = [
+  {emoji:"🍌", name:"Casca de Banana", cat:"organico", hint:"Resíduo orgânico"},
+  {emoji:"🥦", name:"Folha de Alface", cat:"organico", hint:"Resíduo orgânico"},
+  {emoji:"☕", name:"Borra de Café", cat:"organico", hint:"Resíduo orgânico"},
+  {emoji:"🥚", name:"Casca de Ovo", cat:"organico", hint:"Resíduo orgânico"},
+  {emoji:"🍎", name:"Maçã Podre", cat:"organico", hint:"Resíduo orgânico"},
+  {emoji:"📰", name:"Jornal", cat:"papel", hint:"Papel reciclável"},
+  {emoji:"📦", name:"Caixa de Papelão", cat:"papel", hint:"Papel reciclável"},
+  {emoji:"🗒️", name:"Caderno Velho", cat:"papel", hint:"Papel reciclável"},
+  {emoji:"🥤", name:"Copo de Papel", cat:"papel", hint:"Papel reciclável"},
+  {emoji:"📄", name:"Folha de Papel", cat:"papel", hint:"Papel reciclável"},
+  {emoji:"🧴", name:"Frasco de Shampoo", cat:"plastico", hint:"Plástico reciclável"},
+  {emoji:"🍶", name:"Garrafa PET", cat:"plastico", hint:"Plástico reciclável"},
+  {emoji:"🛍️", name:"Sacola Plástica", cat:"plastico", hint:"Plástico reciclável"},
+  {emoji:"🧃", name:"Embalagem de Suco", cat:"plastico", hint:"Plástico reciclável"},
+  {emoji:"🪣", name:"Pote de Plástico", cat:"plastico", hint:"Plástico reciclável"},
+  {emoji:"🥫", name:"Lata de Atum", cat:"metal", hint:"Metal reciclável"},
+  {emoji:"🍺", name:"Lata de Refrigerante", cat:"metal", hint:"Metal reciclável"},
+  {emoji:"🔩", name:"Parafuso", cat:"metal", hint:"Metal reciclável"},
+  {emoji:"🥄", name:"Colher de Metal", cat:"metal", hint:"Metal reciclável"},
+  {emoji:"🍾", name:"Garrafa de Vidro", cat:"vidro", hint:"Vidro reciclável"},
+  {emoji:"🪟", name:"Caco de Vidro", cat:"vidro", hint:"Vidro reciclável"},
+  {emoji:"🫙", name:"Pote de Vidro", cat:"vidro", hint:"Vidro reciclável"},
+  {emoji:"🩺", name:"Seringa Usada", cat:"rejeito", hint:"Rejeito - lixo hospitalar"},
+  {emoji:"🔋", name:"Pilha Velha", cat:"rejeito", hint:"Rejeito especial"},
+  {emoji:"💊", name:"Medicamento Vencido", cat:"rejeito", hint:"Rejeito especial"},
+  {emoji:"🚬", name:"Bituca de Cigarro", cat:"rejeito", hint:"Rejeito não reciclável"},
+  {emoji:"🧻", name:"Papel Higiênico Usado", cat:"rejeito", hint:"Rejeito contaminado"},
+];
+
+const BINS = {
+  organico: {label:"Orgânico", color:"#34C759", fill:"rgba(52,199,89,0.3)", icon:"🥦"},
+  papel:    {label:"Papel",    color:"#0071E3", fill:"rgba(0,113,227,0.3)",  icon:"📦"},
+  plastico: {label:"Plástico", color:"#FF9F0A", fill:"rgba(255,159,10,0.3)", icon:"🧴"},
+  metal:    {label:"Metal",    color:"#FF375F", fill:"rgba(255,55,95,0.3)",  icon:"🥫"},
+  vidro:    {label:"Vidro",    color:"#64D2FF", fill:"rgba(100,210,255,0.3)",icon:"🍾"},
+  rejeito:  {label:"Rejeito",  color:"#8E8E93", fill:"rgba(142,142,147,0.3)",icon:"🚫"},
+};
+
+let score = 0, lives = 3, level = 1, timeLeft = 100;
+let currentItem = null;
+let timer = null;
+let binCounts = {};
+let totalItems = 0, correctItems = 0;
+let scanning = false;
+let used = [];
+
+function initGame() {
+  score = 0; lives = 3; level = 1; timeLeft = 100;
+  binCounts = {organico:0, papel:0, plastico:0, metal:0, vidro:0, rejeito:0};
+  totalItems = 0; correctItems = 0; used = [];
+  updateHUD();
+  renderBins();
+  nextItem();
+}
+
+function updateHUD() {
+  document.getElementById('scoreVal').textContent = score;
+  document.getElementById('livesVal').textContent = '❤️'.repeat(lives) + '🖤'.repeat(3-lives);
+  document.getElementById('levelVal').textContent = level;
+}
+
+function renderBins() {
+  const c = document.getElementById('binsStatus');
+  c.innerHTML = '';
+  for (const [key, b] of Object.entries(BINS)) {
+    const n = binCounts[key]||0;
+    const pct = Math.min(100, n * 12);
+    c.innerHTML += `
+      <div class="bin-card" id="bc_${key}">
+        <div class="bin-icon">${b.icon}</div>
+        <div class="bin-label" style="color:${b.color}">${b.label}</div>
+        <div class="bin-count" style="color:${b.color}">${n}</div>
+        <div class="bin-fill" style="background:${b.fill};width:${pct}%;"></div>
+      </div>`;
+  }
+}
+
+function getSpeedMs() {
+  return Math.max(5000 - (level-1)*400, 2500);
+}
+
+function nextItem() {
+  if (scanning) return;
+  clearInterval(timer);
+
+  let avail = TRASH_ITEMS.filter((_,i) => !used.includes(i));
+  if (avail.length === 0) { used=[]; avail = TRASH_ITEMS; }
+
+  const idx = Math.floor(Math.random()*avail.length);
+  const realIdx = TRASH_ITEMS.indexOf(avail[idx]);
+  used.push(realIdx);
+  currentItem = TRASH_ITEMS[realIdx];
+
+  totalItems++;
+
+  document.getElementById('trashDisplay').style.display = 'flex';
+  document.getElementById('trashDisplay').style.flexDirection = 'column';
+  document.getElementById('trashDisplay').style.alignItems = 'center';
+  document.getElementById('scanResult').classList.remove('show');
+  document.getElementById('dropZone').classList.remove('scanning');
+  document.getElementById('scanLine').classList.remove('active');
+
+  document.getElementById('trashIcon').textContent = currentItem.emoji;
+  document.getElementById('trashIcon').style.animation = 'none';
+  void document.getElementById('trashIcon').offsetWidth;
+  document.getElementById('trashIcon').style.animation = 'trashBounce 0.5s ease';
+
+  document.getElementById('trashName').textContent = currentItem.name;
+  document.getElementById('scanStatus').textContent = '🔍 IA analisando o resíduo...';
+
+  // simulate AI scanning
+  scanning = true;
+  document.getElementById('dropZone').classList.add('scanning');
+  document.getElementById('scanLine').classList.add('active');
+
+  setTimeout(() => {
+    document.getElementById('scanStatus').textContent = '✅ ' + currentItem.hint;
+    document.getElementById('dropZone').classList.remove('scanning');
+    document.getElementById('scanLine').classList.remove('active');
+    scanning = false;
+
+    const speed = getSpeedMs();
+    timeLeft = 100;
+    document.getElementById('timerFill').style.width = '100%';
+    document.getElementById('timerFill').style.background = 'linear-gradient(90deg, #34C759, #0071E3)';
+
+    let steps = 0;
+    const totalSteps = speed / 80;
+    timer = setInterval(() => {
+      steps++;
+      timeLeft = Math.max(0, 100 - (steps/totalSteps)*100);
+      document.getElementById('timerFill').style.width = timeLeft + '%';
+      if (timeLeft < 30) document.getElementById('timerFill').style.background = 'linear-gradient(90deg, #FF375F, #FF9F0A)';
+      if (steps >= totalSteps) {
+        clearInterval(timer);
+        timeExpired();
+      }
+    }, 80);
+  }, 1200);
+}
+
+function classify(cat) {
+  if (!currentItem || scanning) return;
+  clearInterval(timer);
+
+  const correct = cat === currentItem.cat;
+  const binInfo = BINS[currentItem.cat];
+
+  if (correct) {
+    const bonus = Math.ceil(timeLeft/10)*10;
+    score += 100 + bonus;
+    correctItems++;
+    binCounts[currentItem.cat]++;
+    showFeedback('✅', '+' + (100+bonus), 'Correto! → ' + binInfo.label, true);
+    pulseCard(currentItem.cat, true);
+    if (correctItems % 5 === 0) { level++; }
+  } else {
+    lives--;
+    showFeedback('❌', 'Errou!', 'Era ' + binInfo.icon + ' ' + binInfo.label, false);
+    pulseCard(currentItem.cat, false);
+    if (lives <= 0) { setTimeout(endGame, 1500); return; }
+  }
+
+  updateHUD();
+  renderBins();
+  setTimeout(nextItem, 1800);
+}
+
+function timeExpired() {
+  if (!currentItem) return;
+  lives--;
+  showFeedback('⏰', 'Tempo esgotado!', 'Era ' + BINS[currentItem.cat].icon + ' ' + BINS[currentItem.cat].label, false);
+  updateHUD();
+  if (lives <= 0) { setTimeout(endGame, 1500); return; }
+  setTimeout(nextItem, 1800);
+}
+
+function showFeedback(emoji, title, sub, good) {
+  const o = document.getElementById('feedbackOverlay');
+  document.getElementById('feedbackEmoji').textContent = emoji;
+  document.getElementById('feedbackTitle').textContent = title;
+  document.getElementById('feedbackTitle').style.color = good ? '#34C759' : '#FF375F';
+  document.getElementById('feedbackSub').textContent = sub;
+  o.classList.add('show');
+  setTimeout(() => o.classList.remove('show'), 1400);
+}
+
+function pulseCard(cat, good) {
+  const el = document.getElementById('bc_'+cat);
+  if (!el) return;
+  el.classList.remove('pulse-green','pulse-red');
+  void el.offsetWidth;
+  el.classList.add(good ? 'pulse-green' : 'pulse-red');
+}
+
+function endGame() {
+  clearInterval(timer);
+  document.getElementById('game').style.display = 'none';
+  const res = document.getElementById('result');
+  res.style.display = 'flex';
+
+  const pct = totalItems > 0 ? Math.round((correctItems/totalItems)*100) : 0;
+  let trophy = '🥉', title = 'Continue Tentando!';
+  if (pct >= 90) { trophy = '🏆'; title = 'Mestre da Reciclagem!'; }
+  else if (pct >= 70) { trophy = '🥇'; title = 'Ótimo Trabalho!'; }
+  else if (pct >= 50) { trophy = '🥈'; title = 'Bom Esforço!'; }
+
+  document.getElementById('resTrophy').textContent = trophy;
+  document.getElementById('resTitle').textContent = title;
+  document.getElementById('resScore').textContent = score;
+
+  const msgs = {
+    '🏆': 'Incrível! Você é um especialista em reciclagem. O planeta agradece! 🌍',
+    '🥇': 'Muito bem! Você tem ótimo conhecimento sobre separação de resíduos.',
+    '🥈': 'Bom trabalho! Continue aprendendo sobre reciclagem para melhorar.',
+    '🥉': 'Não desanime! A reciclagem correta é fundamental para o meio ambiente.'
+  };
+  document.getElementById('resMsg').textContent = msgs[trophy];
+
+  document.getElementById('resStats').innerHTML = `
+    <div class="res-stat"><div class="res-stat-val" style="color:#34C759">${correctItems}</div><div class="res-stat-lbl">Acertos</div></div>
+    <div class="res-stat"><div class="res-stat-val" style="color:#FF375F">${totalItems-correctItems}</div><div class="res-stat-lbl">Erros</div></div>
+    <div class="res-stat"><div class="res-stat-val" style="color:#0071E3">${level}</div><div class="res-stat-lbl">Nível</div></div>
+  `;
+}
+
+function startGame() {
+  document.getElementById('intro').style.display = 'none';
+  const g = document.getElementById('game');
+  g.style.display = 'flex';
+  g.style.flexDirection = 'column';
+  initGame();
+}
+
+function restart() {
+  document.getElementById('result').style.display = 'none';
+  const g = document.getElementById('game');
+  g.style.display = 'flex';
+  g.style.flexDirection = 'column';
+  initGame();
+}
+
+function goIntro() {
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('intro').style.display = 'flex';
+}
+
+// Build team grid
+const grid = document.getElementById('teamGrid');
+TEAM.forEach(m => {
+  const initials = m.name.split(' ').map(w=>w[0]).slice(0,2).join('');
+  grid.innerHTML += `
+    <div class="team-member">
+      <div class="avatar">${initials}</div>
+      <div class="member-info">
+        <div class="member-name">${m.name}</div>
+        <div class="member-num">Integrante ${m.n}</div>
+      </div>
+    </div>`;
+});
+</script>
+</body>
+</html>
